@@ -1,0 +1,131 @@
+{
+  "meta": {
+    "company": "Clearwater Group",
+    "entity": "Clearwater Supply",
+    "warehouse": "WH1--Main Warehouse",
+    "user": "orderdesk1",
+    "orderDeskEmail": "orders@clearwater.test",
+    "orderDeskName": "Order Desk"
+  },
+  "counters": { "so": 12300, "wo": 18001, "mail": 100, "line": 1000, "track": 500 },
+  "taxRates": { "ON HST": 0.13, "BC standard": 0.12, "Exempt": 0 },
+  "terms": { "Net 30": 30, "Net 15": 15, "Net 45": 45, "Due on receipt": 0 },
+  "shipMethods": ["UPS", "Purolator", "Company Delivery", "LTL", "Customer UPS account", "Customer pick-up"],
+  "signatures": [
+    { "id": "sig1", "name": "Thank you for your order", "text": "Thank you for your order. We have received your PO and it is being processed. You will receive tracking details once it ships.\n\nOrder Desk\nClearwater Supply\n1-800-555-0100" },
+    { "id": "sig2", "name": "Shipping update", "text": "Order Desk\nClearwater Supply\n1-800-555-0100" }
+  ],
+  "emailTemplates": [
+    { "id": "14", "name": "14--Invoices - Order Desk", "doc": "Invoice", "to": "accounts@clearwater.test", "cc": "", "fromName": "Order Desk", "fromEmail": "orders@clearwater.test" },
+    { "id": "23", "name": "23--Packing Slips - Order Desk", "doc": "Inventory Fulfillment", "to": "shipping-records@clearwater.test", "cc": "orders@clearwater.test", "fromName": "Order Desk", "fromEmail": "orders@clearwater.test" }
+  ],
+  "items": [
+    { "id": "522-00097", "oldId": "WS20301", "name": "TEST STRIPS, HARDNESS, 0-4 PPM (100/VIAL)", "unit": "Each", "price": 35.00, "onHand": 40, "inventory": true },
+    { "id": "806-99999", "oldId": "", "name": "CUSTOM AFTERMARKET & DROP SHIP PART", "unit": "Each", "price": 0, "onHand": 999, "inventory": true },
+    { "id": "161-00009", "oldId": "CF10-BB", "name": "CARTRIDGE FILTER 10 IN 5 MICRON", "unit": "Each", "price": 18.50, "onHand": 120, "inventory": true },
+    { "id": "161-00021", "oldId": "CF20-BB", "name": "CARTRIDGE FILTER 20 IN BIG BLUE 5 MICRON", "unit": "Each", "price": 42.00, "onHand": 12, "inventory": true },
+    { "id": "310-00145", "oldId": "SALT-SOFT-20", "name": "SOFTENING SALT 20 KG BAG", "unit": "Bag", "price": 14.25, "onHand": 300, "inventory": true },
+    { "id": "412-00230", "oldId": "CARB-GAC-25", "name": "ACTIVATED CARBON 25 KG BAG", "unit": "Bag", "price": 89.00, "onHand": 0, "inventory": true },
+    { "id": "233-00510", "oldId": "UV-LAMP-40", "name": "UV REPLACEMENT LAMP 40W", "unit": "Each", "price": 165.00, "onHand": 3, "inventory": true },
+    { "id": "520-00310", "oldId": "CL-REAG-100", "name": "CHLORINE REAGENT, 100 TESTS (6 BOTTLES/BOX)", "unit": "Box", "price": 54.00, "onHand": 13, "inventory": true, "liquid": true },
+    { "id": "700-01001", "oldId": "DI-TANK-10", "name": "DI EXCHANGE TANK 10 IN", "unit": "Each", "price": 240.00, "onHand": 8, "inventory": true, "build": true },
+    { "id": "700-02002", "oldId": "SOCK-FB-7", "name": "FILTER SOCK 7 IN", "unit": "Each", "price": 28.00, "onHand": 50, "inventory": true, "build": true },
+    { "id": "950-00001", "oldId": "", "name": "DELIVERY AND INSTALLATION", "unit": "Each", "price": 150.00, "onHand": null, "inventory": false },
+    { "id": "999-99999", "oldId": "", "name": "GENERAL ITEM", "unit": "Each", "price": 0, "onHand": null, "inventory": false },
+    { "id": "901", "oldId": "", "name": "FREIGHT SURCHARGE - ORDERS 1 TO 300", "unit": "Each", "price": 15.00, "onHand": null, "inventory": false, "surcharge": [0, 300] },
+    { "id": "902", "oldId": "", "name": "FREIGHT SURCHARGE - ORDERS 300 TO 1,000", "unit": "Each", "price": 25.00, "onHand": null, "inventory": false, "surcharge": [300, 1000] },
+    { "id": "903", "oldId": "", "name": "FREIGHT SURCHARGE - ORDERS 1,000 AND ABOVE", "unit": "Each", "price": 45.00, "onHand": null, "inventory": false, "surcharge": [1000, 1e12] }
+  ],
+  "customers": [
+    { "id": "C1001", "name": "Lakeshore Health", "parentId": null, "email": "ap@lakeshorehealth.test", "terms": "Net 30", "salesOwner": "Sales Rep A", "slipDefault": "Print",
+      "notes": ["Head office. Sites are listed as sub-accounts."],
+      "addresses": [ { "id": "A1", "type": "Billing", "name": "Lakeshore Health - Accounts Payable", "line1": "200 Harbour Rd", "city": "Hamilton", "prov": "ON", "postal": "L8L 1A1" } ] },
+    { "id": "C1001-01", "name": "Lakeshore Health - General Hospital Lab", "parentId": "C1001", "email": "lab.receiving@lakeshorehealth.test", "terms": "Net 30", "salesOwner": "Sales Rep A", "slipDefault": "Print",
+      "notes": ["Receiving dock B, Mon-Fri 7-3."],
+      "addresses": [ { "id": "A2", "type": "Billing", "name": "Lakeshore Health - Accounts Payable", "line1": "200 Harbour Rd", "city": "Hamilton", "prov": "ON", "postal": "L8L 1A1" },
+                     { "id": "A3", "type": "Shipping", "name": "Lakeshore Health - General Hospital Lab", "line1": "45 Barton St E, Dock B", "city": "Hamilton", "prov": "ON", "postal": "L8L 2X2" } ] },
+    { "id": "C1001-02", "name": "Lakeshore Health - Dialysis Unit", "parentId": "C1001", "email": "dialysis@lakeshorehealth.test", "terms": "Net 30", "salesOwner": "Sales Rep A", "slipDefault": "Email",
+      "notes": [],
+      "addresses": [ { "id": "A4", "type": "Billing", "name": "Lakeshore Health - Accounts Payable", "line1": "200 Harbour Rd", "city": "Hamilton", "prov": "ON", "postal": "L8L 1A1" },
+                     { "id": "A5", "type": "Shipping", "name": "Lakeshore Health - Dialysis Unit", "line1": "1200 Fairview St", "city": "Burlington", "prov": "ON", "postal": "L7S 1B4" } ] },
+    { "id": "C1002", "name": "Northern Peaks Laboratories", "parentId": null, "email": "purchasing@northernpeaks.test", "terms": "Net 30", "salesOwner": "Sales Rep B", "slipDefault": "Email",
+      "notes": [],
+      "addresses": [ { "id": "A6", "type": "Billing", "name": "Northern Peaks Laboratories", "line1": "88 Lakeview Dr", "city": "Kelowna", "prov": "BC", "postal": "V1Y 2K3" },
+                     { "id": "A7", "type": "Shipping", "name": "Northern Peaks Laboratories - Receiving", "line1": "90 Lakeview Dr, Unit 4", "city": "Kelowna", "prov": "BC", "postal": "V1Y 2K3" } ] },
+    { "id": "C1003", "name": "Clinique Riviere-Bleue", "parentId": null, "email": "achats@riviere-bleue.test", "terms": "Net 30", "salesOwner": "Sales Rep B", "slipDefault": "Print",
+      "notes": [],
+      "addresses": [ { "id": "A8", "type": "Billing", "name": "Clinique Riviere-Bleue", "line1": "3100 boul. Saint-Martin O", "city": "Laval", "prov": "QC", "postal": "H7T 1A1" } ] },
+    { "id": "C1004", "name": "Brightline Optics", "parentId": null, "email": "buyer@brightline.test", "terms": "Net 30", "salesOwner": "Sales Rep A", "slipDefault": "Print",
+      "notes": ["Tanks and socks ship by Company Delivery."],
+      "addresses": [ { "id": "A9", "type": "Billing", "name": "Brightline Optics", "line1": "7 Meadowpine Blvd", "city": "Mississauga", "prov": "ON", "postal": "L5N 6R3" },
+                     { "id": "A10", "type": "Shipping", "name": "Brightline Optics - Plant 2", "line1": "11 Meadowpine Blvd", "city": "Mississauga", "prov": "ON", "postal": "L5N 6R3" } ] },
+    { "id": "C1005", "name": "Metro Police - Forensic Division", "parentId": null, "email": "forensic.supply@metropolice.test", "terms": "Net 30", "salesOwner": "Sales Rep C", "slipDefault": "Print",
+      "notes": [],
+      "addresses": [ { "id": "A11", "type": "Billing", "name": "Metro Police - Finance", "line1": "40 College St", "city": "Toronto", "prov": "ON", "postal": "M5G 2J3" },
+                     { "id": "A12", "type": "Shipping", "name": "Metro Police - Forensic Division", "line1": "2050 Jane St", "city": "Toronto", "prov": "ON", "postal": "M9N 2V4" } ] },
+    { "id": "C1006", "name": "Harbourview Brewing Co", "parentId": null, "email": "ops@harbourview.test", "terms": "Net 15", "salesOwner": "Sales Rep C", "slipDefault": "Print",
+      "notes": ["Ships on customer's own UPS account: 7X9-123-ABC.", "Carbon bags are picked up by the customer. Advise weight and skid size when ready."],
+      "addresses": [ { "id": "A13", "type": "Billing", "name": "Harbourview Brewing Co", "line1": "5 Water St", "city": "Halifax", "prov": "NS", "postal": "B3J 1S9" } ] }
+  ],
+  "quotes": [
+    { "id": "Q-2611-0042", "customerId": "C1001-01", "date": "2026-11-02", "lines": [ { "itemId": "522-00097", "price": 35.00 }, { "itemId": "161-00009", "price": 18.50 } ] },
+    { "id": "Q-2610-0117", "customerId": "C1002", "date": "2026-10-20", "lines": [ { "itemId": "233-00510", "price": 165.00 }, { "itemId": "520-00310", "price": 54.00 } ] },
+    { "id": "Q-2611-0090", "customerId": "C1003", "date": "2026-11-12", "lines": [ { "itemId": "161-00021", "price": 42.00 } ] },
+    { "id": "Q-2611-0101", "customerId": "C1004", "date": "2026-11-20", "lines": [ { "itemId": "700-01001", "price": 240.00 }, { "itemId": "700-02002", "price": 28.00 }, { "itemId": "950-00001", "price": 150.00 } ] },
+    { "id": "Q-2609-0012", "customerId": "C1001-02", "date": "2026-09-01", "lines": [ { "itemId": "161-00021", "price": 42.00 } ] },
+    { "id": "Q-2611-0077", "customerId": "C1006", "date": "2026-11-15", "lines": [ { "itemId": "412-00230", "price": 89.00 } ] }
+  ],
+  "poDocs": [
+    { "id": "P0", "poNo": "4499870", "buyer": "Lakeshore Health", "date": "2026-12-01", "quoteRef": "", "billTo": "Lakeshore Health - Accounts Payable, 200 Harbour Rd, Hamilton ON L8L 1A1", "shipTo": "Lakeshore Health - General Hospital Lab, 45 Barton St E, Dock B, Hamilton ON L8L 2X2", "shipToName": "Lakeshore Health - General Hospital Lab", "notes": "",
+      "lines": [ { "item": "522-00097", "desc": "Hardness test strips (WS20301)", "qty": 6, "unit": "Each", "price": 35.00 }, { "item": "806-99999", "desc": "O-ring, head control 1001986", "qty": 6, "unit": "Each", "price": 6.30 } ] },
+    { "id": "P1", "poNo": "4500123", "buyer": "Lakeshore Health", "date": "2026-12-08", "quoteRef": "Q-2611-0042", "billTo": "Lakeshore Health - Accounts Payable, 200 Harbour Rd, Hamilton ON L8L 1A1", "shipTo": "Lakeshore Health - General Hospital Lab, 45 Barton St E, Dock B, Hamilton ON L8L 2X2", "shipToName": "Lakeshore Health - General Hospital Lab", "notes": "Deliver to Dock B.",
+      "lines": [ { "item": "522-00097", "desc": "Hardness test strips 0-4 ppm", "qty": 6, "unit": "Each", "price": 35.00 }, { "item": "161-00009", "desc": "Cartridge filter 10in 5 micron", "qty": 24, "unit": "Each", "price": 18.50 } ] },
+    { "id": "P2", "poNo": "NP-7781", "buyer": "Northern Peaks Laboratories", "date": "2026-12-08", "quoteRef": "Q-2610-0117", "billTo": "Northern Peaks Laboratories, 88 Lakeview Dr, Kelowna BC V1Y 2K3", "shipTo": "Northern Peaks Laboratories - Receiving, 90 Lakeview Dr, Unit 4, Kelowna BC V1Y 2K3", "shipToName": "Northern Peaks Laboratories - Receiving", "notes": "",
+      "lines": [ { "item": "233-00510", "desc": "UV lamp 40W", "qty": 2, "unit": "Each", "price": 165.00 }, { "item": "520-00310", "desc": "Chlorine reagent", "qty": 12, "unit": "Bottle", "price": 9.00 } ] },
+    { "id": "P3", "poNo": "88012", "buyer": "Brightline Optics", "date": "2026-12-08", "quoteRef": "Q-2611-0101", "billTo": "Brightline Optics, 7 Meadowpine Blvd, Mississauga ON L5N 6R3", "shipTo": "Brightline Optics - Plant 2, 11 Meadowpine Blvd, Mississauga ON L5N 6R3", "shipToName": "Brightline Optics - Plant 2", "notes": "Tanks to be installed on delivery.",
+      "lines": [ { "item": "700-01001", "desc": "DI exchange tank 10in", "qty": 2, "unit": "Each", "price": 240.00 }, { "item": "700-02002", "desc": "Filter sock 7in", "qty": 12, "unit": "Each", "price": 28.00 }, { "item": "950-00001", "desc": "Delivery and installation", "qty": 1, "unit": "Each", "price": 150.00 } ] },
+    { "id": "P4", "poNo": "4500131", "buyer": "Lakeshore Health", "date": "2026-12-09", "quoteRef": "Q-2611-0042", "billTo": "Lakeshore Health - Accounts Payable, 200 Harbour Rd, Hamilton ON L8L 1A1", "shipTo": "Lakeshore Health - General Hospital Lab, 45 Barton St E, Dock B, Hamilton ON L8L 2X2", "shipToName": "Lakeshore Health - General Hospital Lab", "notes": "",
+      "lines": [ { "item": "161-00009", "desc": "Cartridge filter 10in 5 micron", "qty": 12, "unit": "Each", "price": 18.50 } ] },
+    { "id": "P5", "poNo": "4500132", "buyer": "Lakeshore Health", "date": "2026-12-09", "quoteRef": "", "billTo": "Lakeshore Health - Accounts Payable, 200 Harbour Rd, Hamilton ON L8L 1A1", "shipTo": "Lakeshore Health - Dialysis Unit, 1200 Fairview St, Burlington ON L7S 1B4", "shipToName": "Lakeshore Health - Dialysis Unit", "notes": "",
+      "lines": [ { "item": "161-00021", "desc": "Cartridge filter 20in Big Blue", "qty": 6, "unit": "Each", "price": 42.00 } ] },
+    { "id": "P6", "poNo": "HB-2026-14", "buyer": "Harbourview Brewing Co", "date": "2026-12-09", "quoteRef": "Q-2611-0077", "billTo": "Harbourview Brewing Co, 5 Water St, Halifax NS B3J 1S9", "shipTo": "Harbourview Brewing Co, 5 Water St, Halifax NS B3J 1S9", "shipToName": "Harbourview Brewing Co", "notes": "Customer will pick up.", "inBody": true,
+      "lines": [ { "item": "CARB-GAC-25", "desc": "Activated carbon 25 kg bag", "qty": 4, "unit": "Bag", "price": 89.00 } ] },
+    { "id": "P7", "poNo": "RB-5521", "buyer": "Clinique Riviere-Bleue", "date": "2026-12-09", "quoteRef": "Q-2611-0090", "billTo": "Clinique Riviere-Bleue, 3100 boul. Saint-Martin O, Laval QC H7T 1A1", "shipTo": "Clinique Riviere-Bleue, 3100 boul. Saint-Martin O, Laval QC H7T 1A1", "shipToName": "Clinique Riviere-Bleue", "notes": "",
+      "lines": [ { "item": "161-00021", "desc": "Cartridge filter 20in Big Blue", "qty": 10, "unit": "Each", "price": 38.00 } ] },
+    { "id": "P8", "poNo": "MP-88123", "buyer": "Metro Police - Forensic Division", "date": "2026-12-09", "quoteRef": "", "billTo": "Metro Police - Finance, 40 College St, Toronto ON M5G 2J3", "shipTo": "Metro Police - Forensic Division, 2050 Jane St, Toronto ON M9N 2V4", "shipToName": "Metro Police - Forensic Division", "notes": "",
+      "lines": [ { "item": "CF10-BB", "desc": "Cartridge filter 10in", "qty": 48, "unit": "Each", "price": 18.50 }, { "item": "UV-LAMP-40", "desc": "UV lamp 40W", "qty": 2, "unit": "Each", "price": 165.00 } ] }
+  ],
+  "mail": [
+    { "id": "M1", "folder": "Working", "from": "lab.receiving@lakeshorehealth.test", "fromName": "Lakeshore Health Purchasing", "to": "orders@clearwater.test", "date": "2026-12-01T09:12:00", "subject": "PO 4499870", "body": "Hello,\n\nPlease see attached PO 4499870 for the General Hospital Lab.\n\nThanks,\nLakeshore Health Purchasing", "attachments": [ { "name": "PO_4499870.pdf", "poId": "P0" } ], "threadId": "T1", "read": true },
+    { "id": "M2", "folder": "Sent", "from": "orders@clearwater.test", "fromName": "Order Desk", "to": "lab.receiving@lakeshorehealth.test", "date": "2026-12-01T09:40:00", "subject": "Re: PO 4499870", "body": "Hello,\n\nThank you for your order. We have received your PO and it is being processed. You will receive tracking details once it ships.\n\nOrder Desk\nClearwater Supply\n1-800-555-0100", "attachments": [], "threadId": "T1", "read": true, "inReplyTo": "M1" },
+    { "id": "M10", "folder": "Inbox", "from": "lab.receiving@lakeshorehealth.test", "fromName": "Lakeshore Health Purchasing", "to": "orders@clearwater.test", "date": "2026-12-08T08:05:00", "subject": "PO 4500123 - General Hospital Lab", "body": "Good morning,\n\nAttached is PO 4500123 for the General Hospital Lab, per quote Q-2611-0042.\n\nRegards,\nLakeshore Health Purchasing", "attachments": [ { "name": "PO_4500123.pdf", "poId": "P1" } ], "threadId": "T10", "read": false },
+    { "id": "M11", "folder": "Inbox", "from": "purchasing@northernpeaks.test", "fromName": "Northern Peaks Purchasing", "to": "orders@clearwater.test", "date": "2026-12-08T10:31:00", "subject": "Purchase Order NP-7781", "body": "Hi,\n\nPlease process the attached PO NP-7781.\n\nThank you,\nNorthern Peaks Laboratories", "attachments": [ { "name": "NP-7781.pdf", "poId": "P2" } ], "threadId": "T11", "read": false },
+    { "id": "M12", "folder": "Inbox", "from": "buyer@brightline.test", "fromName": "Brightline Optics Buyer", "to": "orders@clearwater.test", "date": "2026-12-08T13:47:00", "subject": "PO 88012 - DI tanks and socks", "body": "Hello,\n\nPO 88012 attached for the DI tanks and socks quoted on Q-2611-0101. Tanks to be installed on delivery at Plant 2.\n\nBest,\nBrightline Optics", "attachments": [ { "name": "PO 88012.pdf", "poId": "P3" } ], "threadId": "T12", "read": false },
+    { "id": "M13", "folder": "Inbox", "from": "lab.receiving@lakeshorehealth.test", "fromName": "Lakeshore Health Purchasing", "to": "orders@clearwater.test", "date": "2026-12-09T08:20:00", "subject": "2 POs - General Hospital Lab and Dialysis Unit", "body": "Hello,\n\nThere are 2 POs attached:\n- PO 4500131 ships to the General Hospital Lab (Hamilton)\n- PO 4500132 ships to the Dialysis Unit (Burlington)\n\nThank you,\nLakeshore Health Purchasing", "attachments": [ { "name": "PO_4500131.pdf", "poId": "P4" }, { "name": "PO_4500132.pdf", "poId": "P5" } ], "threadId": "T13", "read": false },
+    { "id": "M14", "folder": "Inbox", "from": "ops@harbourview.test", "fromName": "Harbourview Brewing", "to": "orders@clearwater.test", "date": "2026-12-09T09:02:00", "subject": "Order - carbon bags", "body": "Hi there,\n\nPlease take this email as our PO.\n\nPO number: HB-2026-14\n4 x CARB-GAC-25 Activated carbon 25 kg bag @ 89.00\n\nWe will pick up as usual.\n\nCheers,\nHarbourview Brewing Co", "attachments": [], "bodyPoId": "P6", "threadId": "T14", "read": false },
+    { "id": "M15", "folder": "Inbox", "from": "achats@riviere-bleue.test", "fromName": "Clinique Riviere-Bleue", "to": "orders@clearwater.test", "date": "2026-12-09T10:15:00", "subject": "Bon de commande RB-5521", "body": "Bonjour,\n\nCi-joint notre bon de commande RB-5521.\n\nMerci,\nClinique Riviere-Bleue", "attachments": [ { "name": "RB-5521.pdf", "poId": "P7" } ], "threadId": "T15", "read": false },
+    { "id": "M16", "folder": "Inbox", "from": "forensic.supply@metropolice.test", "fromName": "Metro Police Forensic Supply", "to": "orders@clearwater.test", "date": "2026-12-09T11:40:00", "subject": "PO MP-88123", "body": "Good morning,\n\nPlease find PO MP-88123 attached.\n\nMetro Police - Forensic Division", "attachments": [ { "name": "MP-88123.pdf", "poId": "P8" } ], "threadId": "T16", "read": false },
+    { "id": "M17", "folder": "Inbox", "from": "facilities@lakeshorehealth.test", "fromName": "Lakeshore Health Facilities", "to": "orders@clearwater.test", "date": "2026-12-09T12:05:00", "subject": "Service request - RO system alarm", "body": "Hello,\n\nOur RO system in the Dialysis Unit is showing a low resistivity alarm. Can a technician come out this week?\n\nThanks,\nLakeshore Health Facilities", "attachments": [], "threadId": "T17", "read": false }
+  ],
+  "salesOrders": [
+    { "id": "so12290", "docNo": "SO-012290", "type": "After Market Sales Order", "date": "2026-12-01", "customerId": "C1001-01", "billTo": "A2", "shipTo": "A3", "capitalJob": "", "terms": "Net 30", "dueDate": "2026-12-31", "reference": "", "message": "", "shipVia": "UPS", "attachments": [ { "name": "4499870 Lakeshore Health - General Hospital Lab.pdf" } ], "currency": "CAD", "exRateType": "Daily Rate", "customerPO": "4499870", "workOrderNo": "", "shipping": {}, "held": false,
+      "lines": [ { "itemId": "522-00097", "desc": "WS20301 TEST STRIPS, HARDNESS, 0-4 PPM (100/VIAL) (6 bottles)", "qty": 6, "unit": "Each", "price": 35.00, "tax": "ON HST" }, { "itemId": "806-99999", "desc": "O-Ring performa head control 1001986", "qty": 6, "unit": "Each", "price": 6.30, "tax": "ON HST" } ],
+      "state": "Pending", "postedAt": "2026-12-01T09:55:00", "printedAt": "2026-12-01T09:56:00" }
+  ],
+  "fulfillments": [],
+  "workOrders": [],
+  "paperwork": [
+    { "soId": "so12290", "carrier": "UPS", "returnedAt": "2026-12-08T15:10:00", "lines": [ { "line": 0, "shipped": 6 }, { "line": 1, "shipped": 6 } ], "filed": false }
+  ],
+  "tracking": [
+    { "id": "T500", "date": "2026-12-08", "customer": "Lakeshore Health - General Hospital Lab", "customerPO": "4499870", "carrier": "UPS", "tracking": "1Z9F621F2057071720", "freightCost": 18.42, "eta": "2026-12-10" }
+  ],
+  "poFolder": [ { "name": "4499870 Lakeshore Health - General Hospital Lab.pdf", "poId": "P0", "poNo": "4499870", "at": "2026-12-01T09:30:00", "stamped": "2026-12-01" } ],
+  "blueFolder": [],
+  "heldOrders": [],
+  "notifications": [],
+  "printLog": [],
+  "slipLog": [],
+  "crmAttachments": [ { "customerId": "C1001-01", "name": "4499870 Lakeshore Health - General Hospital Lab.pdf", "at": "2026-12-01T09:45:00" } ],
+  "activity": []
+}
