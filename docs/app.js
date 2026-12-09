@@ -198,15 +198,19 @@ function erpShell(inner, module = 'Order Entry') {
 /* ---------- login ---------- */
 function renderLogin(app, returnTo) {
   const s = session();
-  app.innerHTML = `${sandboxBar('erp')}<div class="login">
+  // Clearwater-branded sign-in. The password is only checked for being non-empty; it is never stored or sent.
+  app.innerHTML = `${sandboxBar('erp')}<div class="login-page"><div class="login-card">
+    <div class="login-brand" aria-label="Clearwater"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path fill="currentColor" d="M12 2C9 7 6 10.4 6 14a6 6 0 0012 0c0-3.6-3-7-6-12zm-2.6 12.6a.9.9 0 011.2.5 2.6 2.6 0 001.9 1.6.9.9 0 11-.4 1.8 4.4 4.4 0 01-3.2-2.7.9.9 0 01.5-1.2z"/></svg><span>clearwater</span></div>
     <h1>${s ? 'Your session timed out' : 'Sign in'}</h1>
-    <p style="color:var(--muted);font-size:13px">${s ? `Sessions end after ${SESSION_IDLE_MIN} minutes without activity, the same way the live system does. ` : ''}Demo sign-in with sample data. This is not a real login: don't enter a real password. Any user and password work.</p>
-    ${field('Company ID', `<input id="lg-co" value="clearwater-sandbox">`)}
-    ${field('User ID', `<input id="lg-user" value="${esc(db.meta.user)}">`)}
-    ${field('Password', `<input id="lg-pass" type="password" value="">`)}
-    <div id="lg-step2" hidden>${field('2-step verification code (sent to your phone)', `<input id="lg-code" inputmode="numeric" placeholder="6 digits">`)}<p style="font-size:12px;color:var(--muted)">Demo code: <b id="lg-hint"></b></p></div>
-    <div id="lg-err" class="banner err" hidden></div>
-    <button class="btn primary" id="lg-go">Sign in</button></div>`;
+    <p class="login-note"><b>Demo sign-in with sample data.</b> This is not a real login: don't enter a real password. Any user and password work.${s ? ` Sessions end after ${SESSION_IDLE_MIN} minutes without activity, the same way the live system does.` : ''}</p>
+    <label for="lg-co">Company ID</label><input id="lg-co" value="clearwater-sandbox" autocomplete="off">
+    <label for="lg-user">User ID</label><input id="lg-user" value="${esc(db.meta.user)}" autocomplete="off">
+    <label for="lg-pass">Password</label><input id="lg-pass" type="password" value="" autocomplete="off">
+    <div id="lg-step2" hidden><label for="lg-code">2-step verification code (sent to your phone)</label><input id="lg-code" inputmode="numeric" placeholder="6 digits" autocomplete="off"><p class="login-hint">Demo code: <b id="lg-hint"></b></p></div>
+    <div id="lg-err" class="login-err" hidden></div>
+    <button class="login-btn" id="lg-go">Sign in</button>
+    <div class="login-links"><a>Forgot password?</a><a>Help</a></div>
+  </div><p class="login-foot">Clearwater Order Desk · Practice system with sample data only · © 2026 Clearwater Systems</p></div>`;
   let code = null;
   $('#lg-go').onclick = () => {
     if (!code) {

@@ -278,10 +278,23 @@ table.entries.view td a { color: var(--green); text-decoration: underline; }
 .bot .log .s { color: #93c5fd; } .bot .log .w { color: #fbbf24; } .bot .log .e { color: #f87171; } .bot .log .ok { color: #86efac; }
 .bot-hl { outline: 3px solid #f59e0b !important; outline-offset: 1px; }
 
-/* login */
-.login { max-width: 380px; margin: 80px auto; border: 1px solid var(--line); border-radius: 4px; padding: 26px; }
-.login h1 { font-size: 20px; font-weight: 400; margin-top: 0; }
-.login .field input { max-width: none; height: 30px; }
+/* login: Clearwater brand, blue writing on a white card over a black page */
+.login-page { --cw: #0b5cad; min-height: 100vh; background: #000; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 24px 16px; }
+.login-card { background: #fff; width: min(400px, 100%); border-radius: 10px; padding: 34px 36px 26px; color: var(--cw); box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.login-brand { display: flex; align-items: center; gap: 8px; color: var(--cw); margin-bottom: 18px; }
+.login-brand span { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+.login-card h1 { font-size: 22px; font-weight: 600; margin: 0 0 8px; color: var(--cw); }
+.login-note { font-size: 12.5px; line-height: 1.45; margin: 0 0 16px; color: var(--cw); background: #eef5fc; border-radius: 6px; padding: 8px 10px; }
+.login-card label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 5px; color: var(--cw); }
+.login-card input { width: 100%; height: 40px; border: 1px solid #9fb8d4; border-radius: 6px; padding: 0 12px; font-size: 14px; color: #0a2540; }
+.login-card input:focus { outline: 2px solid var(--cw); outline-offset: 0; border-color: var(--cw); }
+.login-hint { font-size: 12px; margin: 6px 0 0; color: var(--cw); }
+.login-err { margin-top: 12px; font-size: 13px; color: var(--bad); }
+.login-btn { width: 100%; height: 42px; margin-top: 20px; border: 0; border-radius: 21px; background: var(--cw); color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+.login-btn:hover { background: #084a8c; }
+.login-links { display: flex; justify-content: space-between; margin-top: 16px; font-size: 13px; }
+.login-links a { color: var(--cw); text-decoration: underline; cursor: pointer; }
+.login-foot { color: #9fb8d4; font-size: 12px; margin-top: 18px; text-align: center; }
 
 .home-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
 .home-grid a { display: block; border: 1px solid var(--line); border-radius: 4px; padding: 14px; text-decoration: none; color: inherit; }
