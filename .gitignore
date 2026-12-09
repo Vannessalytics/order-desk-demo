@@ -1,0 +1,4 @@
+# runtime data and any real data stay local
+data/
+__pycache__/
+*.pyc
