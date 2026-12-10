@@ -274,7 +274,7 @@ function renderList(app, kind) {
   <tbody>${rows.map(d => `<tr data-id="${d.id}" data-docno="${esc(d.docNo)}">
     <td class="ev">${canEdit(d) ? `<a href="#/oe/${kind}/${d.id}/edit" data-act="edit">Edit</a>` : `<a class="off">Edit</a>`}<a href="#/oe/${kind}/${d.id}" data-act="view">View</a></td>
     ${cols.map(([k, , get]) => `<td data-col="${k}">${k === 'state' ? `<a href="#/oe/${kind}/${d.id}">${esc(get(d))}</a>` : esc(get(d))}</td>`).join('')}
-    <td>${isSO && (d.state === 'Pending' || d.state === 'Partially converted') ? `<a href="javascript:void 0" data-convert="${d.id}">Convert</a>` : !isSO && d.state === 'Pending' ? `<a href="javascript:void 0" data-invoice="${d.id}">Convert</a>` : ''}</td>
+    <td>${isSO && (d.state === 'Pending' || d.state === 'Partially converted') ? `<a href="javascript:void 0" data-convert="${d.id}">${d.state === 'Pending' ? 'Convert' : 'Convert by line'}</a>` : !isSO && d.state === 'Pending' ? `<a href="javascript:void 0" data-invoice="${d.id}">Convert</a>` : ''}</td>
     <td>${!isSO && d.state === 'Pending' ? `<a href="javascript:void 0" data-print="${d.id}">Print or email</a>` : isSO ? '<a class="off">Print or email</a>' : ''}</td>
     <td class="del"><input type="checkbox" data-del="${d.id}" aria-label="Select ${esc(d.docNo)} for delete"></td></tr>`).join('')}</tbody></table></div>`);
   $$('[data-filter]').forEach(inp => inp.addEventListener('keydown', async e => {
@@ -793,13 +793,15 @@ route(/^po\/([^/]+)$/, (app, id) => {
     ${field('File name', `<input id="po-filename" value="${esc(suggested)}" style="min-width:340px">`)}
     <button class="btn primary" id="po-save">Save as PDF to PO folder</button><button class="btn" onclick="print()">Print</button>
     <span id="po-saved">${saved ? `Saved as <b>${esc(saved.name)}</b>` : ''}</span></div>
-  <div class="doc" id="po-doc" data-po="${esc(p.poNo)}">
+  ${p.pdf ? `<div class="po-split"><div class="po-pdf"><p class="po-read-note">Original PO: <a href="local/${encodeURIComponent(p.pdf)}" target="_blank">${esc(p.pdf)}</a></p>${(p.pages || []).map(n => `<img src="local/${encodeURIComponent(n)}" alt="Original PO page">`).join('')}</div>` : ''}
+  <div class="doc" id="po-doc" data-po="${esc(p.poNo)}" data-date="${esc(p.date || '')}">
+    ${p.pdf ? '<p class="po-read-note">As read by the PO reader from the PDF on the left</p>' : ''}
     <div class="hdr"><div><h1>${esc(p.buyer)}</h1>Purchasing</div><div><h1>PURCHASE ORDER</h1>PO Number: <b id="po-number">${esc(p.poNo)}</b><br>Date: ${fmtDate(p.date)}${p.quoteRef ? `<br>Quote: <span id="po-quote">${esc(p.quoteRef)}</span>` : ''}</div></div>
     <div class="two"><div><b>BILL TO</b><br><span id="po-billto">${esc(p.billTo)}</span></div><div><b>SHIP TO</b><br><span id="po-shipto" data-name="${esc(p.shipToName)}">${esc(p.shipTo)}</span></div></div>
     <p><b>Vendor:</b> ${esc(db.meta.entity)}</p>
     <table id="po-lines"><tr><th>Item</th><th>Description</th><th>Qty</th><th>Unit</th><th>Unit price</th><th>Amount</th></tr>
     ${p.lines.map(l => `<tr data-item="${esc(l.item)}" data-qty="${l.qty}" data-unit="${esc(l.unit)}" data-price="${l.price}" data-desc="${esc(l.desc)}"><td>${esc(l.item)}</td><td>${esc(l.desc)}</td><td>${l.qty}</td><td>${esc(l.unit)}</td><td>${money(l.price)}</td><td>${money(l.qty * l.price)}</td></tr>`).join('')}</table>
-    <p><b>Total:</b> ${money(t)} CAD</p>${p.notes ? `<p><b>Notes:</b> <span id="po-notes">${esc(p.notes)}</span></p>` : ''}</div>`;
+    <p><b>Total:</b> ${money(t)} CAD</p>${p.notes ? `<p><b>Notes:</b> <span id="po-notes">${esc(p.notes)}</span></p>` : ''}</div>${p.pdf ? '</div>' : ''}`;
   $('#po-save').onclick = async () => {
     const name = $('#po-filename').value.trim().replace(/\.pdf$/i, '') + '.pdf';
     await mutate(d => { d.poFolder = d.poFolder.filter(f => f.poId !== id); d.poFolder.push({ name, poId: id, poNo: p.poNo, at: nowISO(), stamped: todayISO() }); d.activity.push({ at: nowISO(), kind: 'mail', text: `PO saved: ${name}` }); });
@@ -872,9 +874,11 @@ function newTestPO() {
 /* ---------- CRM ---------- */
 route(/^crm$/, app => {
   const q = sessionStorage.getItem('odsb.crmq') || '';
-  const res = db.customers.filter(c => !q || c.name.toLowerCase().includes(q.toLowerCase()));
+  // like the CRM's own search: account name, or anything in an address (street, city, postal code)
+  const norm = s => s.toLowerCase().replace(/\s+/g, ' ');
+  const res = db.customers.filter(c => !q || norm(c.name).includes(norm(q)) || c.addresses.some(a => norm(addrText(a)).includes(norm(q)) || a.postal.replace(/\s/g, '').toLowerCase() === q.replace(/\s/g, '').toLowerCase()));
   app.innerHTML = `${sandboxBar('crm')}<main class="page"><div class="ptitle"><h1>CRM · Accounts</h1></div>
-  ${field('Search accounts', `<input id="crm-search" value="${esc(q)}" placeholder="Account name">`)}
+  ${field('Search accounts', `<input id="crm-search" value="${esc(q)}" placeholder="Account name, address or postal code">`)}
   <table class="grid" id="crm-results" style="margin-top:10px"><thead><tr><th>Account name</th><th>Parent account</th><th>Sales owner</th></tr></thead>
   <tbody>${res.map(c => `<tr><td><a href="#/crm/acct/${c.id}" data-acct="${c.id}">${esc(c.name)}</a></td><td>${esc(c.parentId ? cust(c.parentId)?.name : '')}</td><td>${esc(c.salesOwner)}</td></tr>`).join('')}</tbody></table></main>`;
   $('#crm-search').addEventListener('keydown', e => { if (e.key === 'Enter') { try { sessionStorage.setItem('odsb.crmq', e.target.value); } catch {} render(); } });
@@ -888,7 +892,7 @@ route(/^crm\/acct\/([^/]+)$/, (app, id) => {
   ${c.addresses.map(a => `<p style="margin:6px 0"><b>${esc(a.type)}:</b> ${esc(addrText(a))}</p>`).join('')}</section>
   ${kids.length ? `<section class="panel"><h3>Sub-accounts</h3>${kids.map(k => `<div><a href="#/crm/acct/${k.id}">${esc(k.name)}</a></div>`).join('')}</section>` : ''}
   <section class="panel"><h3>Notes</h3><ul id="crm-notes">${c.notes.map(n => `<li>${esc(n)}</li>`).join('') || '<li style="color:var(--muted)">No notes</li>'}</ul></section>
-  <section class="panel"><h3>Quotes</h3><table class="grid" id="crm-quotes"><thead><tr><th>Quote</th><th>Date</th><th>Valid until</th><th>Account</th></tr></thead><tbody>${quotes.map(q => `<tr><td><a href="#/crm/quote/${q.id}" data-quote="${q.id}">${esc(q.id)}</a></td><td>${fmtDate(q.date)}</td><td>${fmtDate(addDays(q.date, 91))}</td><td>${esc(cust(q.customerId)?.name)}</td></tr>`).join('') || '<tr><td colspan="4">No quotes</td></tr>'}</tbody></table></section>
+  <section class="panel"><h3>Quotes</h3><table class="grid" id="crm-quotes"><thead><tr><th>Quote</th><th>Date</th><th>Valid until</th><th>Account</th></tr></thead><tbody>${quotes.map(q => `<tr data-qdate="${q.date}"><td><a href="#/crm/quote/${q.id}" data-quote="${q.id}">${esc(q.id)}</a></td><td>${fmtDate(q.date)}</td><td>${fmtDate(addDays(q.date, 91))}</td><td>${esc(cust(q.customerId)?.name)}</td></tr>`).join('') || '<tr><td colspan="4">No quotes</td></tr>'}</tbody></table></section>
   <section class="panel"><h3>Attachments</h3><div class="chips" id="crm-atts">${atts.map(a => `<span>📎 ${esc(a.name)}</span>`).join('') || '<span style="background:none;color:var(--muted)">None</span>'}</div><button class="btn small" id="crm-attach">Attach</button></section></main>`;
   $('#crm-attach').onclick = () => openAttach(async name => { await mutate(d => { d.crmAttachments.push({ customerId: id, name, at: nowISO() }); d.activity.push({ at: nowISO(), kind: 'crm', text: `Attached ${name} to ${c.name}` }); }); render(); });
 });
@@ -900,6 +904,7 @@ route(/^crm\/quote\/([^/]+)$/, (app, id) => {
 });
 
 /* ---------- warehouse ---------- */
+const TRACKED = ['UPS', 'Purolator', 'Customer UPS account']; // carriers that put a line in the tracking list
 route(/^wh$/, app => {
   const open = db.salesOrders.filter(s => s.printedAt && !s.held && ['Pending', 'Partially converted'].includes(s.state));
   app.innerHTML = `${sandboxBar('wh')}<main class="page"><div class="ptitle"><h1>Warehouse</h1><a class="btn" href="#/wh/tracking">Tracking list</a></div>
@@ -916,16 +921,16 @@ route(/^wh\/ship\/([^/]+)$/, (app, id) => {
   app.innerHTML = `${sandboxBar('wh')}<main class="page"><div class="ptitle"><h1>Record shipment · ${esc(s.docNo)}</h1></div>
   <table class="grid"><thead><tr><th>Item</th><th>Description</th><th>Ordered</th><th>Shipped</th></tr></thead><tbody>
   ${s.lines.map((l, i) => { const left = l.qty - shippedQty(id, i); return `<tr><td>${esc(l.itemId)}</td><td>${esc(l.desc)}</td><td>${left}</td><td><input type="number" min="0" max="${left}" value="${left}" data-wl="${i}" style="width:80px"></td></tr>`; }).join('')}</tbody></table>
-  <div class="fgrid" style="margin-top:12px">${field('Carrier', `<select id="wh-carrier">${['UPS', 'Purolator', 'Company Delivery', 'LTL', 'Customer pick-up'].map(x => `<option ${x === s.shipVia ? 'selected' : ''}>${x}</option>`).join('')}</select>`)}</div>
+  <div class="fgrid" style="margin-top:12px">${field('Carrier', `<select id="wh-carrier">${db.shipMethods.map(x => `<option ${x === s.shipVia ? 'selected' : ''}>${x}</option>`).join('')}</select>`)}</div>
   <p><button class="btn primary" id="wh-save">Ship and return paperwork</button></p></main>`;
   $('#wh-save').onclick = async () => {
     await mutate(d => {
       const carrier = $('#wh-carrier').value;
       const lines = $$('[data-wl]').map(i => ({ line: +i.dataset.wl, shipped: +i.value })).filter(l => l.shipped > 0);
       d.paperwork.push({ soId: id, carrier, returnedAt: nowISO(), lines, filed: false });
-      if (carrier === 'UPS' || carrier === 'Purolator') {
+      if (TRACKED.includes(carrier)) {
         d.counters.track += 1;
-        const tn = carrier === 'UPS' ? '1Z' + Math.random().toString(36).slice(2, 10).toUpperCase() + String(Date.now()).slice(-8) : String(3e11 + Math.floor(Math.random() * 1e11));
+        const tn = carrier !== 'Purolator' ? '1Z' + Math.random().toString(36).slice(2, 10).toUpperCase() + String(Date.now()).slice(-8) : String(3e11 + Math.floor(Math.random() * 1e11));
         d.tracking.push({ id: 'T' + d.counters.track, date: todayISO(), customer: cust(s.customerId).name, customerPO: s.customerPO, carrier, tracking: tn, freightCost: round2(12 + Math.random() * 30), eta: addDays(todayISO(), 2) });
       }
       d.activity.push({ at: nowISO(), kind: 'warehouse', text: `${s.docNo} shipped by ${carrier}; paperwork returned` });
@@ -1004,7 +1009,7 @@ function sopChecks() {
             const tr = db.tracking.find(t => t.customerPO === s.customerPO && t.tracking === f.shipping?.tracking);
             add(`${f.docNo}: quantities match what the warehouse shipped`, paper.some(pw => pw.lines.every(pl => { const fl = f.lines.find(x => x.soLine === pl.line); return fl && +fl.qty === pl.shipped; })));
             add(`${f.docNo}: one freight surcharge line, correct code (${want?.id})`, sur.length === 1 && sur[0].itemId === want?.id);
-            add(`${f.docNo}: tracking number copied from the tracking list`, tr, ['Company Delivery', 'Customer pick-up', 'LTL'].includes(paper[0]?.carrier));
+            add(`${f.docNo}: tracking number copied from the tracking list`, tr, !TRACKED.includes(paper[0]?.carrier));
             add(`${f.docNo}: shipped date set`, f.shipping?.shippedDate);
             const slips = db.slipLog.filter(x => x.ifId === f.id);
             add(`${f.docNo}: packing slip printed`, slips.some(x => x.print));
