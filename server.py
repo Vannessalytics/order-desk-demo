@@ -17,6 +17,7 @@ PUBLIC = os.path.join(ROOT, "docs")
 DATA_DIR = os.path.join(ROOT, "data")
 DB_PATH = os.path.join(DATA_DIR, "db.json")
 SEED_PATH = os.path.join(PUBLIC, "seed.json")
+LOCAL_FILES = os.path.join(DATA_DIR, "local-files")
 PORT = int(os.environ.get("PORT", "8765"))
 
 lock = threading.Lock()
@@ -70,6 +71,22 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path == "/api/db":
             with lock:
                 return self._json(200, read_db())
+        if self.path.startswith("/local/"):
+            # original PO files for a private local seed; they live in the git-ignored data/ folder
+            from urllib.parse import unquote
+            name = os.path.basename(unquote(self.path[len("/local/"):]))
+            full = os.path.join(LOCAL_FILES, name)
+            if not name or not os.path.isfile(full):
+                return self._json(404, {"error": "not found"})
+            with open(full, "rb") as f:
+                body = f.read()
+            self.send_response(200)
+            kind = {".pdf": "application/pdf", ".png": "image/png"}.get(os.path.splitext(name)[1].lower(), "application/octet-stream")
+            self.send_header("Content-Type", kind)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         return super().do_GET()
 
     def do_PUT(self):
